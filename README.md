@@ -6,7 +6,7 @@ Catatan belajar Splunk dari **Splunk Education (STEP)**: ringkasan per lesson, s
 
 | Bab | Kursus | Lesson | Status |
 |---|---|---|---|
-| 1 | [Introduction to Splunk](1-Introduction-to-Splunk/) | 11 lesson + assessment | 🟡 5/11 lesson · ⏳ assessment |
+| 1 | [Introduction to Splunk](1-Introduction-to-Splunk/) | 11 lesson + assessment | 🟡 6/11 lesson · ⏳ assessment |
 
 ### 1. Introduction to Splunk
 | # | Lesson | Status |
@@ -16,7 +16,7 @@ Catatan belajar Splunk dari **Splunk Education (STEP)**: ringkasan per lesson, s
 | 3 | [Using Search](1-Introduction-to-Splunk/03-Using-Search/) | ✅ |
 | 4 | [Exploring Events](1-Introduction-to-Splunk/04-Exploring-Events/) | ✅ |
 | 5 | [Using Search Terms](1-Introduction-to-Splunk/05-Using-Search-Terms/) | ✅ |
-| 6 | What are Commands? | ⏳ |
+| 6 | [What are Commands?](1-Introduction-to-Splunk/06-What-are-Commands/) | ✅ |
 | 7 | What are Knowledge Objects? | ⏳ |
 | 8 | Creating Reports | ⏳ |
 | 9 | Creating Dashboards | ⏳ |

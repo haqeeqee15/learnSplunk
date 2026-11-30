@@ -38,4 +38,4 @@ Isi kurung (`success OR accepted`) dievaluasi dulu, lalu di-NOT, lalu di-AND den
 3. Apa yang terjadi kalau kamu menulis `failed not password` dengan huruf kecil?
 
 ---
-[⬅ Lesson 4](../04-Exploring-Events/) · [⬆ Daftar lesson](../README.md)
+[⬅ Lesson 4](../04-Exploring-Events/) · [⬆ Daftar lesson](../README.md) · [Lesson 6 ➡](../06-What-are-Commands/)
