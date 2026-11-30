@@ -12,7 +12,7 @@
 | 4 | [Exploring Events](04-Exploring-Events/) | 1:47 | Event terbaru di atas, tampilan waktu ikut time zone user, add/exclude/new search dari klik teks, detail field |
 | 5 | [Using Search Terms](05-Using-Search-Terms/) | 1:41 | Wildcard, case-insensitive, AND/OR/NOT huruf besar, urutan NOT→OR→AND, kutip & escape |
 | 6 | [What are Commands?](06-What-are-Commands/) | 3:55 | 5 komponen SPL, pipe, stats by, search di pipeline, nilai di command case-sensitive, 6 best practice |
-| 7 | What are Knowledge Objects? | – | ⏳ |
+| 7 | [What are Knowledge Objects?](07-What-are-Knowledge-Objects/) | 2:50 | 5 kategori KO (interpretation, classification, enrichment, normalization, data models), peran Knowledge Manager |
 | 8 | Creating Reports | – | ⏳ |
 | 9 | Creating Dashboards | – | ⏳ |
 | 10 | Dashboard Studio | – | ⏳ |

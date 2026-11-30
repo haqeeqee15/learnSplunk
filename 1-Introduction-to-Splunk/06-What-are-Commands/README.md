@@ -82,4 +82,4 @@ index=network sourcetype=cisco_wsa_squid usage=Violation
 3. Setelah waktu, field apa yang paling efisien untuk filter, dan kenapa?
 
 ---
-[⬅ Lesson 5](../05-Using-Search-Terms/) · [⬆ Daftar lesson](../README.md)
+[⬅ Lesson 5](../05-Using-Search-Terms/) · [⬆ Daftar lesson](../README.md) · [Lesson 7 ➡](../07-What-are-Knowledge-Objects/)
