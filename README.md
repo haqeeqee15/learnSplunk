@@ -6,14 +6,14 @@ Catatan belajar Splunk dari **Splunk Education (STEP)**: ringkasan per lesson, s
 
 | Bab | Kursus | Lesson | Status |
 |---|---|---|---|
-| 1 | [Introduction to Splunk](1-Introduction-to-Splunk/) | 11 lesson + assessment | 🟡 2/11 lesson · ⏳ assessment |
+| 1 | [Introduction to Splunk](1-Introduction-to-Splunk/) | 11 lesson + assessment | 🟡 3/11 lesson · ⏳ assessment |
 
 ### 1. Introduction to Splunk
 | # | Lesson | Status |
 |---|---|---|
 | 1 | [What is Splunk?](1-Introduction-to-Splunk/README.md#lesson-1) | ✅ |
 | 2 | [Using Splunk Web](1-Introduction-to-Splunk/README.md#lesson-2) | ✅ |
-| 3 | Using Search | ⏳ |
+| 3 | [Using Search](1-Introduction-to-Splunk/README.md#lesson-3) | ✅ |
 | 4 | Exploring Events | ⏳ |
 | 5 | Using Search Terms | ⏳ |
 | 6 | What are Commands? | ⏳ |
