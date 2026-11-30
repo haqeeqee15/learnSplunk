@@ -6,13 +6,13 @@ Catatan belajar Splunk dari **Splunk Education (STEP)**: ringkasan per lesson, s
 
 | Bab | Kursus | Lesson | Status |
 |---|---|---|---|
-| 1 | [Introduction to Splunk](1-Introduction-to-Splunk/) | 11 lesson + assessment | 🟡 1/11 lesson · ⏳ assessment |
+| 1 | [Introduction to Splunk](1-Introduction-to-Splunk/) | 11 lesson + assessment | 🟡 2/11 lesson · ⏳ assessment |
 
 ### 1. Introduction to Splunk
 | # | Lesson | Status |
 |---|---|---|
 | 1 | [What is Splunk?](1-Introduction-to-Splunk/README.md#lesson-1) | ✅ |
-| 2 | Using Splunk Web | ⏳ |
+| 2 | [Using Splunk Web](1-Introduction-to-Splunk/README.md#lesson-2) | ✅ |
 | 3 | Using Search | ⏳ |
 | 4 | Exploring Events | ⏳ |
 | 5 | Using Search Terms | ⏳ |
@@ -30,4 +30,4 @@ Catatan belajar Splunk dari **Splunk Education (STEP)**: ringkasan per lesson, s
 └── img/        ← screenshot, prefix nomor lesson (01-02_nama.jpg)
 ```
 
-> Catatan: video kursus ini tidak bersubtitle, jadi catatan disusun dari visual/slide video, bukan transkrip narasi.
+> Catatan disusun dari transkrip caption video + screenshot, ditulis ulang dengan bahasa sendiri.
