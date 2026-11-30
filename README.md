@@ -1,0 +1,33 @@
+# learnSplunk
+
+Catatan belajar Splunk dari **Splunk Education (STEP)**: ringkasan per lesson, screenshot, dan catatan senior engineer (konteks SOC & perbankan).
+
+## Daftar Isi
+
+| Bab | Kursus | Lesson | Status |
+|---|---|---|---|
+| 1 | [Introduction to Splunk](1-Introduction-to-Splunk/) | 11 lesson + assessment | 🟡 1/11 lesson · ⏳ assessment |
+
+### 1. Introduction to Splunk
+| # | Lesson | Status |
+|---|---|---|
+| 1 | [What is Splunk?](1-Introduction-to-Splunk/README.md#lesson-1) | ✅ |
+| 2 | Using Splunk Web | ⏳ |
+| 3 | Using Search | ⏳ |
+| 4 | Exploring Events | ⏳ |
+| 5 | Using Search Terms | ⏳ |
+| 6 | What are Commands? | ⏳ |
+| 7 | What are Knowledge Objects? | ⏳ |
+| 8 | Creating Reports | ⏳ |
+| 9 | Creating Dashboards | ⏳ |
+| 10 | Dashboard Studio | ⏳ |
+| 11 | Additional Resources | ⏳ |
+
+## Struktur Repo
+```
+<N>-<Nama-Kursus>/
+├── README.md   ← semua lesson kursus ini dalam satu file
+└── img/        ← screenshot, prefix nomor lesson (01-02_nama.jpg)
+```
+
+> Catatan: video kursus ini tidak bersubtitle, jadi catatan disusun dari visual/slide video, bukan transkrip narasi.
