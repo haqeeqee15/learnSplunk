@@ -70,4 +70,4 @@ Komponen baru: **Save As** menu, **search result tabs**, **search action buttons
 3. Apa sebutan untuk command yang mengubah event menjadi tabel data, dan di tab mana hasilnya tampil?
 
 ---
-[⬅ Lesson 2](../02-Using-Splunk-Web/) · [⬆ Daftar lesson](../README.md)
+[⬅ Lesson 2](../02-Using-Splunk-Web/) · [⬆ Daftar lesson](../README.md) · [Lesson 4 ➡](../04-Exploring-Events/)

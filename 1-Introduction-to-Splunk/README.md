@@ -9,7 +9,7 @@
 | 1 | [What is Splunk?](01-What-is-Splunk/) | 4:44 | Data mesin → index (sourcetype → event → timestamp) → search, report, dashboard, pivot, alert |
 | 2 | [Using Splunk Web](02-Using-Splunk-Web/) | 4:05 | Apps & roles, Home app, 8 komponen Search & Reporting, host/source/sourcetype |
 | 3 | [Using Search](03-Using-Search/) | 5:28 | Time range wajib, search job, tab hasil, job lifetime 10 mnt vs shared 7 hari, export, Fast/Smart/Verbose, timeline |
-| 4 | Exploring Events | – | ⏳ |
+| 4 | [Exploring Events](04-Exploring-Events/) | 1:47 | Event terbaru di atas, tampilan waktu ikut time zone user, add/exclude/new search dari klik teks, detail field |
 | 5 | Using Search Terms | – | ⏳ |
 | 6 | What are Commands? | – | ⏳ |
 | 7 | What are Knowledge Objects? | – | ⏳ |
