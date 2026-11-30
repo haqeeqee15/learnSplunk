@@ -53,4 +53,4 @@ Arahkan kursor ke teks → teks di-highlight → klik untuk:
 3. Sebutkan tiga aksi yang muncul saat mengklik teks di event.
 
 ---
-[⬅ Lesson 3](../03-Using-Search/) · [⬆ Daftar lesson](../README.md)
+[⬅ Lesson 3](../03-Using-Search/) · [⬆ Daftar lesson](../README.md) · [Lesson 5 ➡](../05-Using-Search-Terms/)
