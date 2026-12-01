@@ -91,4 +91,4 @@ Untuk melihat tren lokasi, `top` diganti **`geostats`**, yang memakai konteks da
 3. Report berisi data sensitif dibagikan ke App. Run As mana yang lebih aman, dan kenapa?
 
 ---
-[⬅ Lesson 7](../07-What-are-Knowledge-Objects/) · [⬆ Daftar lesson](../README.md)
+[⬅ Lesson 7](../07-What-are-Knowledge-Objects/) · [⬆ Daftar lesson](../README.md) · [Lesson 9 ➡](../09-Creating-Dashboards/)
