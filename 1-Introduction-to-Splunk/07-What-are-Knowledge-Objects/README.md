@@ -56,4 +56,4 @@ Bertanggung jawab mengawasi pembuatan dan pemakaian knowledge object di sebuah d
 3. Tags dan field aliases sama-sama kategori normalisasi. Apa bedanya?
 
 ---
-[⬅ Lesson 6](../06-What-are-Commands/) · [⬆ Daftar lesson](../README.md)
+[⬅ Lesson 6](../06-What-are-Commands/) · [⬆ Daftar lesson](../README.md) · [Lesson 8 ➡](../08-Creating-Reports/)
