@@ -16,7 +16,8 @@
 | 8 | [Creating Reports](08-Creating-Reports/) | 6:30 | iplocation & geostats, 4 quick reports, Save As Report, naming convention, Display For & Run As, scheduling |
 | 9 | [Creating Dashboards](09-Creating-Dashboards/) | 7:26 | top (default 20) & timechart, Save As Dashboard, Classic vs Studio, Add Panel, edit mode, drilldown |
 | 10 | [Dashboard Studio](10-Dashboard-Studio/) | 2:51 | Clone in Dashboard Studio, Absolute vs Grid, edit mode (JSON, data sources), drag-resize panel |
-| 11 | Additional Resources | – | ⏳ |
+| 11 | [Additional Resources](11-Additional-Resources/) | Bacaan | Training & Certification, How-To YouTube, Docs, Lantern |
+| – | Activity 2 (assessment) | – | ⏳ |
 
 ## Ringkasan Satu Kalimat
 > Splunk menelan data mesin dari mana saja, memberi label sourcetype, memecahnya jadi event ber-timestamp di dalam index, lalu semua fitur lain (search, report, dashboard, pivot, alert) dibangun di atas index itu; aksesnya diatur lewat app dan role.

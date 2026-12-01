@@ -6,7 +6,7 @@ Catatan belajar Splunk dari **Splunk Education (STEP)**: ringkasan per lesson, s
 
 | Bab | Kursus | Lesson | Status |
 |---|---|---|---|
-| 1 | [Introduction to Splunk](1-Introduction-to-Splunk/) | 11 lesson + assessment | 🟡 10/11 lesson · ⏳ assessment |
+| 1 | [Introduction to Splunk](1-Introduction-to-Splunk/) | 11 lesson + assessment | ✅ 11/11 lesson · ⏳ assessment |
 
 ### 1. Introduction to Splunk
 | # | Lesson | Status |
@@ -21,7 +21,7 @@ Catatan belajar Splunk dari **Splunk Education (STEP)**: ringkasan per lesson, s
 | 8 | [Creating Reports](1-Introduction-to-Splunk/08-Creating-Reports/) | ✅ |
 | 9 | [Creating Dashboards](1-Introduction-to-Splunk/09-Creating-Dashboards/) | ✅ |
 | 10 | [Dashboard Studio](1-Introduction-to-Splunk/10-Dashboard-Studio/) | ✅ |
-| 11 | Additional Resources | ⏳ |
+| 11 | [Additional Resources](1-Introduction-to-Splunk/11-Additional-Resources/) | ✅ |
 
 ## Struktur Repo
 ```

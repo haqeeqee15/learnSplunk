@@ -68,4 +68,4 @@ Sumber lanjutan yang disebut: **Splunk Lantern** (getting started & tips), dokum
 3. Fitur apa yang hanya ada di Absolute layout? Sebutkan minimal tiga.
 
 ---
-[⬅ Lesson 9](../09-Creating-Dashboards/) · [⬆ Daftar lesson](../README.md)
+[⬅ Lesson 9](../09-Creating-Dashboards/) · [⬆ Daftar lesson](../README.md) · [Lesson 11 ➡](../11-Additional-Resources/)
