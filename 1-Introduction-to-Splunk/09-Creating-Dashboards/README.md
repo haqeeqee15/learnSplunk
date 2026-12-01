@@ -89,4 +89,4 @@ Semua dashboard ada di tab **Dashboards**.
 3. Sebutkan 4 cara menambah panel lewat Edit → Add Panel.
 
 ---
-[⬅ Lesson 8](../08-Creating-Reports/) · [⬆ Daftar lesson](../README.md)
+[⬅ Lesson 8](../08-Creating-Reports/) · [⬆ Daftar lesson](../README.md) · [Lesson 10 ➡](../10-Dashboard-Studio/)

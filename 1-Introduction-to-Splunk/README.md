@@ -15,7 +15,7 @@
 | 7 | [What are Knowledge Objects?](07-What-are-Knowledge-Objects/) | 2:50 | 5 kategori KO (interpretation, classification, enrichment, normalization, data models), peran Knowledge Manager |
 | 8 | [Creating Reports](08-Creating-Reports/) | 6:30 | iplocation & geostats, 4 quick reports, Save As Report, naming convention, Display For & Run As, scheduling |
 | 9 | [Creating Dashboards](09-Creating-Dashboards/) | 7:26 | top (default 20) & timechart, Save As Dashboard, Classic vs Studio, Add Panel, edit mode, drilldown |
-| 10 | Dashboard Studio | – | ⏳ |
+| 10 | [Dashboard Studio](10-Dashboard-Studio/) | 2:51 | Clone in Dashboard Studio, Absolute vs Grid, edit mode (JSON, data sources), drag-resize panel |
 | 11 | Additional Resources | – | ⏳ |
 
 ## Ringkasan Satu Kalimat
