@@ -1,6 +1,6 @@
-# 1. Introduction to Splunk
+# Modul 1 — Intro to Splunk
 
-> **Splunk Education (STEP)** · Intro to Splunk (eLearning) · 11 lesson (Rise 360) + Activity 2 (assessment)
+> **Splunk Core Certified Power User Study Path** → Modul 1 · Kursus: Intro to Splunk (eLearning) · 11 lesson (Rise 360) + Activity 2 (assessment)
 
 ## Daftar Lesson
 | # | Lesson | Durasi | Inti |
