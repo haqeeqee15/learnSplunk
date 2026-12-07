@@ -9,7 +9,7 @@
 | 2 | [Using the Fields Sidebar](#lesson-2) | 1:41 | Selected vs Interesting (≥20%), `a` vs `#`, field window, selected field bertahan, All Fields |
 | 3 | [Fields in Search Queries](#lesson-3) | 4:02 | Nama field case sensitive, operator = != < >, wildcard & CIDR, != vs NOT, IN, fields +/-, rename |
 | 4 | [Fields in Search Results](#lesson-4) | 7:04 | Index-time vs search-time fields, persistent vs temporary, `eval`, field extractor, `erex` vs `rex` |
-| 5 | Enriching Data with Knowledge Objects | – | ⏳ |
+| 5 | [Enriching Data with Knowledge Objects](#lesson-5) | 3:01 | Calculated field, field alias, lookup, urutan operasi search time |
 | 6 | Additional Resources | – | ⏳ |
 
 ## Ringkasan Satu Kalimat
@@ -265,5 +265,62 @@ index=games sourcetype=SimCubeBeta
 1. Sebutkan field yang diekstrak saat index time.
 2. Field yang dibuat dengan `eval` termasuk persistent atau temporary?
 3. Kapan memilih `erex`, kapan `rex`? Field apa yang dipakai `rex` kalau `field=` tidak ditulis?
+
+[⬆ Kembali ke daftar lesson](#daftar-lesson)
+
+---
+
+<a id="lesson-5"></a>
+
+## Lesson 5 — Enriching Data with Knowledge Objects
+> **Sumber:** Splunk Education → Using Fields (eLearning) → Lesson 5
+> **Tipe:** Video 3:01 bersubtitle (sumber catatan: transkrip caption + visual video) · Notes: link modul lanjutan dan dokumentasi
+
+Masalah dari lesson 4: field `bandwidth` hasil `eval` bersifat **temporary**, jadi `eval` harus diketik ulang setiap kali. Knowledge object membuatnya otomatis.
+
+### Calculated field
+![Calculated field](img/05-01_calculated-field.jpg)
+
+- Menyimpan **ekspresi `eval`** sebagai knowledge object; Splunk membuat field-nya **otomatis saat search time** setiap kali search memuat field sumbernya.
+- ⚠️ ⭐ **Calculated field hanya bisa merujuk field yang sudah ada di event yang dikembalikan search.** Di contoh lesson 4, `Bytes` dibuat oleh `stats ... as Bytes`, bukan field asli di event. Calculated field harus merujuk field yang **sudah terekstrak** (di data ini: `sc_bytes`).
+
+### Field alias
+![Field aliases](img/05-02_field-aliases.jpg)
+
+- Memberi **nama alternatif** untuk field. Contoh: `User` dan `Username` dari sourcetype berbeda, isinya mirip → keduanya di-alias ke `Employee`, sehingga semua nilai bisa dicari sekaligus lewat satu nama.
+- ⭐ Field alias **tidak mengganti dan tidak menghapus** nama field asli. Kamu tetap bisa mencari dengan nama asli **atau** alias.
+
+### Lookup
+![Lookup](img/05-03_lookup-definition.jpg)
+
+- Menambahkan field dan nilai yang **tidak ada di data ter-index**.
+- Bisa dikonfigurasi **otomatis** menempel ke event saat search time untuk memberi konteks.
+- Contoh di slide: tabel `http_status` (kode 100, 200, 404, …) → input `code` dicocokkan ke field `status`, output `Code` dan `Description`.
+
+### Urutan operasi search time ⭐⭐
+![Search time operations order](img/05-04_search-time-operations-order.jpg)
+
+**Field Extractions → Field Aliases → Calculated Fields → Lookups → Event Types → Tags**
+
+Konsekuensinya:
+| Bisa | Tidak bisa |
+|---|---|
+| Calculated field memakai field hasil **ekstraksi** atau **alias** | **Field alias** memakai nilai dari **lookup** (lookup dievaluasi belakangan) |
+| Lookup memakai field hasil alias atau calculated field sebagai input | Calculated field memakai output lookup |
+
+Pembuatan knowledge object di luar cakupan modul ini (dibahas di Modul 8–10 path).
+
+### Catatan Senior Engineer (di luar materi video)
+- **Hafalkan urutannya dengan singkatan E-A-C-L-E-T** (Extract, Alias, Calc, Lookup, Eventtype, Tag). Ini jawaban untuk banyak pertanyaan "kenapa field saya kosong?": biasanya karena knowledge object merujuk field yang baru dibuat **setelah** gilirannya.
+- **Slide calculated field sendiri memakai `Bytes/1024/1024`**, padahal narasi memperingatkan `Bytes` bukan field asli. Bentuk yang benar untuk data Cisco WSA: `sc_bytes/1024/1024`. Contoh "salah" di slide ini kemungkinan sengaja; pastikan kamu menangkap peringatannya.
+- **Field alias adalah cara Splunk mencapai normalisasi ala CEF.** Di CIM (Common Information Model), nama standarnya `user`, bukan `Employee`. Kalau organisasi kamu nanti memakai Enterprise Security, alias harus mengikuti nama CIM, bukan nama bebas.
+- **Hati-hati opsi "Overwrite field values"** di dialog alias/lookup. Kalau dicentang, nilai field yang sudah ada bisa tertimpa, dan bukti asli di hasil search berubah tanpa disadari analis.
+- **Calculated field dan automatic lookup berjalan di setiap search untuk sourcetype itu.** Ekspresi berat atau lookup besar akan memperlambat semua orang. Untuk lookup besar, pertimbangkan KV Store atau lookup yang dipanggil manual hanya saat perlu.
+- **Padanan ArcSight:** automatic lookup ≈ **Active List** yang dipakai di rule/variable untuk enrichment; calculated field ≈ **global variable**. Bedanya, di Splunk enrichment terjadi saat search, jadi tabel lookup yang diperbarui langsung berlaku untuk data lama.
+
+### Cek Pemahaman
+1. Urutkan: Lookups, Field Extractions, Tags, Calculated Fields, Event Types, Field Aliases.
+2. Kenapa calculated field `Bytes/1024/1024` dari contoh lesson 4 tidak akan bekerja?
+3. Setelah membuat alias `Username = Employee`, apakah `Username=jdoe` masih bisa dipakai di search?
 
 [⬆ Kembali ke daftar lesson](#daftar-lesson)
