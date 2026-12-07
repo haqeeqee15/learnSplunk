@@ -67,9 +67,10 @@ index=security sourcetype=linux_secure "Failed password"     ← AMBIL bahan dar
 
 | Command | Fungsi | Analogi | Contoh SOC | Modul |
 |---|---|---|---|---|
-| `eval` | Buat/ubah field dengan rumus | Rumus kolom baru di Excel | `... \| eval MB=round(bytes/1024/1024,2)` | ⏳ 5 |
+| `eval` | Buat field baru (temporary) atau timpa field yang ada | Rumus kolom baru di Excel | `... \| eval MB=round(Bytes/1024/1024,2)` | ✅ 2 / ⏳ 5 |
 | `eval` + `if`/`case` | Kategorisasi | Memberi nilai A/B/C dari angka ujian | `eval risk=case(count>100,"high",count>20,"medium",true(),"low")` | ⏳ 5 |
-| `rex` | Ekstrak field pakai regex | Menggunting bagian tertentu dari kalimat | `... \| rex "for (invalid user )?(?<user>\S+) from"` | ⏳ 10 |
+| `rex` | Ekstrak field pakai regex named group (default `field=_raw`) | Menggunting bagian tertentu dari kalimat | `... \| rex "for (invalid user )?(?<user>\S+) from"` | ✅ 2 |
+| `erex` | Splunk membuatkan regex dari contoh nilai | Memberi contoh tanda tangan ke petugas lalu minta dicarikan yang mirip | `... \| erex Character fromfield=_raw examples="pixie, Kooby"` | ✅ 2 |
 | `replace` | Ganti nilai (case sensitive) | Koreksi ejaan nama di daftar | `... \| replace www1 WITH server1 IN host` | ✅ 1 |
 | `spath` | Ambil field dari JSON/XML | Membuka kotak bersusun dan mengambil isi tertentu | `... \| spath path=user.name` | ⏳ 2 |
 

@@ -8,7 +8,7 @@
 | 1 | [Using Fields](#lesson-1) | 0:44 | Pengantar: field di SPL & UI, index time vs search time, persistent vs temporary, knowledge object |
 | 2 | [Using the Fields Sidebar](#lesson-2) | 1:41 | Selected vs Interesting (≥20%), `a` vs `#`, field window, selected field bertahan, All Fields |
 | 3 | [Fields in Search Queries](#lesson-3) | 4:02 | Nama field case sensitive, operator = != < >, wildcard & CIDR, != vs NOT, IN, fields +/-, rename |
-| 4 | Fields in Search Results | – | ⏳ |
+| 4 | [Fields in Search Results](#lesson-4) | 7:04 | Index-time vs search-time fields, persistent vs temporary, `eval`, field extractor, `erex` vs `rex` |
 | 5 | Enriching Data with Knowledge Objects | – | ⏳ |
 | 6 | Additional Resources | – | ⏳ |
 
@@ -37,7 +37,7 @@ Pengajar: Chris dan Jessica (Splunk Education). Contoh di slide: `index=sales so
 
 ### Catatan Senior Engineer (di luar materi video)
 - **Index time vs search time** sudah muncul di Modul 1: `index`, `host`, `source`, `sourcetype` (dan `_time`) ditentukan saat indexing; hampir semua field lain diekstrak saat search (schema-on-read). Modul ini akan memperdalam konsekuensinya.
-- **Persistent vs temporary** kemungkinan besar membedakan field yang didefinisikan sebagai knowledge object (tersimpan, dipakai ulang) dengan field yang dibuat di dalam satu search (misalnya lewat `eval` atau `rex`). Konfirmasi di lesson berikutnya.
+- **Persistent vs temporary** (terkonfirmasi di [lesson 4](#lesson-4)): persistent = field yang diekstrak otomatis atau lewat field extractor, muncul di setiap search; temporary = field yang dibuat di dalam satu search lewat `eval`, `erex`, atau `rex`.
 - **Padanan ArcSight:** di ESM, hampir semua field sudah "persistent" sejak connector mem-parsing ke CEF. Di Splunk, kamu bisa membuat field sementara kapan saja di dalam search, lalu menyimpannya jadi permanen kalau terbukti berguna.
 
 ### Cek Pemahaman
@@ -168,5 +168,102 @@ index=web status IN ("500", "503", "505")
 1. Apa beda hasil `status!=200` dan `NOT status=200`?
 2. Operator mana yang hanya bisa dipakai untuk field angka?
 3. Tanpa `+` atau `-`, apakah `fields src_ip user` menyertakan atau membuang field?
+
+[⬆ Kembali ke daftar lesson](#daftar-lesson)
+
+---
+
+<a id="lesson-4"></a>
+
+## Lesson 4 — Fields in Search Results
+> **Sumber:** Splunk Education → Using Fields (eLearning) → Lesson 4
+> **Tipe:** Video 7:04 bersubtitle (sumber catatan: transkrip caption + visual video) · Notes: link video Regex Overview dan dokumentasi Splunk
+
+### Index time vs search time ⭐⭐
+![Field index time](img/04-01_index-time-fields.jpg)
+
+| Waktu | Field | Keterangan |
+|---|---|---|
+| **Index time** (saat data masuk) | Metadata: **host, source, sourcetype**; internal: **`_time`** (timestamp) dan **`_raw`** (data mentah asli) | Jumlahnya sedikit dan otomatis |
+| **Search time** (saat search) | Field hasil **field discovery** | Diekstrak otomatis berdasarkan **sourcetype** dan **pasangan key=value** yang ditemukan di data |
+
+### Persistent vs temporary ⭐⭐
+| Jenis | Asal | Sifat |
+|---|---|---|
+| **Persistent** | Ekstraksi otomatis saat search time, dan field dari **field extractor** | Diekstrak **setiap kali** search dengan istilah yang sama dijalankan, kecuali kamu menyuruh Splunk tidak menampilkannya |
+| **Temporary** | Dibuat ad hoc di dalam search: **`eval`**, **`erex`**, **`rex`** | Hanya hidup selama search itu |
+
+### `eval`: menghitung dan mengubah nilai field
+- Hasil `eval` bisa ditulis ke **field baru** (temporary) atau **menimpa** nilai field yang ada.
+- Contoh: bos ingin tahu pemakaian bandwidth internet per kategori penggunaan (kebijakan web baru).
+
+![eval bandwidth](img/04-02_eval-bandwidth.jpg)
+
+```
+index=network sourcetype=cisco_wsa_squid
+| stats sum(sc_bytes) as Bytes by usage
+| eval bandwidth = Bytes/1024/1024
+```
+Karena `bandwidth` belum ada, `eval` membuat field baru berisi nilai dalam megabyte (1 MB = 1024² byte).
+
+### Mengekstrak field yang belum ada
+- **Field extractor** (utility di UI): ekstrak field yang tidak terekstrak otomatis untuk sourcetype-nya. Hasilnya **persistent**.
+- **Command** berbasis **regex** untuk ekstraksi **temporary**: `erex` dan `rex`.
+
+### `erex`: regex dari contoh
+![erex](img/04-03_erex-command.jpg)
+
+```
+index=games sourcetype=SimCubeBeta
+| erex Character fromfield=_raw examples="pixie, Kooby"
+```
+| Argumen | Fungsi |
+|---|---|
+| `Character` | Nama field hasil ekstraksi |
+| `fromfield=` | Field sumber yang dicocokkan |
+| `examples=` | Daftar contoh nilai |
+
+- Splunk **membangun regex** dari contoh, mencocokkannya ke data mentah, lalu mengisi field `Character`.
+- Kelemahan sama dengan ekstraksi otomatis: **hanya tahu apa yang dicontohkan**. Cek yang terlewat dengan `| where isnull(Character)`; tambah contoh untuk memperbaiki.
+- Regex yang dihasilkan bisa dilihat di **menu Job**, lengkap dengan saran memakai `rex`:
+
+![erex learned regex](img/04-04_erex-learned-regex.jpg)
+
+### `rex`: regex named capture group
+- Mengekstrak nilai saat search time dengan **named capture group** `(?<nama>...)`.
+- Bisa dipakai pada **nilai field** atau **data mentah**; bisa banyak grup sekaligus (banyak field).
+- **Default field-nya `_raw`** kalau argumen `field=` tidak diberikan.
+- ⚠️ `rex` pada `_raw` bisa **berdampak ke performa**. Kalau sudah ada field yang terekstrak, pakai field itu.
+
+![rex named groups](img/04-05_rex-named-groups.jpg)
+
+Contoh di video mengekstrak `User` (alamat email) dan `Character` sekaligus:
+```
+index=games sourcetype=SimCubeBeta
+| rex field=_raw "^[^'\n]*'(?P<User>[a-zA-Z0-9_.-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9.]+)'\s[a-zA-Z:]+'(?P<Character>[a-zA-Z0-9.-]+)"
+```
+
+### `erex` vs `rex` ⭐⭐
+![erex vs rex](img/04-06_erex-vs-rex.jpg)
+
+| | `erex` | `rex` |
+|---|---|---|
+| Perlu paham regex? | **Tidak** | **Ya** |
+| Perlu contoh data? | **Ya** (`examples=`) | Tidak |
+| Regex | **Dibuatkan** Splunk | Ditulis sendiri; bisa memakai hasil `erex` sebagai titik awal |
+| Rekomendasi | Untuk hasil cepat | **Pakai `rex` bila memungkinkan** |
+
+### Catatan Senior Engineer (di luar materi video)
+- **Hasil `erex` wajib diperiksa.** Regex yang dipelajari di screenshot, `(?i) CharacterName:'(?P<Character>[^']+)`, berhenti di tanda kutip. Nama karakter yang mengandung `'` akan terpotong. Itu juga celah **log injection**: penyerang yang bisa mengontrol isi log (username, user-agent) bisa menyisipkan delimiter supaya field terpotong dan rule deteksi meleset. Untuk rule deteksi, uji regex dengan data aneh, bukan hanya contoh bersih.
+- **`rex` itu sementara.** Kalau regex-nya dipakai berulang di banyak search/alert, jadikan **field extraction permanen** (Modul 10) supaya konsisten dan tidak di-copy-paste dengan versi berbeda-beda.
+- **`1024/1024` menghasilkan MiB**, dan angkanya panjang (`7.345049858093262`). Untuk laporan, bulatkan: `eval bandwidth_MB=round(Bytes/1024/1024,2)`.
+- **Nama field hasil `stats ... as Bytes` case sensitive.** `eval` berikutnya harus menulis `Bytes`, bukan `bytes` (lesson 3).
+- **Data contoh berisi alamat email user.** Di bank, email/ID nasabah adalah data pribadi. `rex mode=sed` bisa menyamarkan tampilan saat search, tapi masking yang sebenarnya harus dilakukan **sebelum** indexing (mis. `SEDCMD` di konfigurasi ingest), karena `_raw` di index tetap berisi data asli.
+- **Padanan ArcSight:** `rex` ≈ menulis regex di **FlexConnector** parser; bedanya `rex` berlaku seketika untuk data lama dan baru, tanpa redeploy connector.
+
+### Cek Pemahaman
+1. Sebutkan field yang diekstrak saat index time.
+2. Field yang dibuat dengan `eval` termasuk persistent atau temporary?
+3. Kapan memilih `erex`, kapan `rex`? Field apa yang dipakai `rex` kalau `field=` tidak ditulis?
 
 [⬆ Kembali ke daftar lesson](#daftar-lesson)
