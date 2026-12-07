@@ -29,7 +29,8 @@ index=security sourcetype=linux_secure "Failed password"     ← AMBIL bahan dar
 | *(search terms)* | Filter awal sebelum pipe pertama | Memilih rak gudang + tanggal sebelum membongkar | `index=security sourcetype=linux_secure action=failure` | ✅ 1 |
 | `search` | Filter teks/field **di tengah** pipeline | Satpam kedua di tengah jalur | `... \| stats count as Visits by cs_username \| search Visits>1` | ✅ 1 |
 | `where` | Filter dengan **ekspresi** (perbandingan, fungsi) | Satpam yang bisa berhitung | `... \| where count > 20 AND dc_user > 5` | ⏳ 5 |
-| `IN` | Salah satu dari daftar nilai | "Tamu dengan nama di daftar undangan" | `host IN (www1, www2, www3)` | ✅ 1 |
+| `IN` | Salah satu dari daftar nilai | "Tamu dengan nama di daftar undangan" | `status IN ("500","503","505")` | ✅ 1, 2 |
+| `!=` vs `NOT` | `!=` hanya event yang **punya** field; `NOT` ikut event **tanpa** field itu | `!=` = "tamu yang bawa undangan tapi bukan VIP"; `NOT` = "semua orang yang bukan VIP, termasuk yang tidak bawa undangan" | `status!=200` vs `NOT status=200` | ✅ 2 |
 | `dedup` | Buang duplikat, simpan kemunculan pertama | Menghapus kontak ganda di HP | `... \| dedup src_ip` | ⏳ 6 |
 | `head` / `tail` | Ambil N pertama / terakhir (default 10) | Membaca 10 baris teratas koran | `... \| head 20` | ⏳ 6 |
 
@@ -40,8 +41,8 @@ index=security sourcetype=linux_secure "Failed password"     ← AMBIL bahan dar
 | Command | Fungsi | Analogi | Contoh SOC | Modul |
 |---|---|---|---|---|
 | `table` | Tampilkan field tertentu sebagai tabel | Memilih kolom yang mau dicetak di Excel | `... \| table _time src_ip user action` | ⏳ 2 |
-| `fields` | Pertahankan (`+`) / buang (`-`) field | Membuang kolom yang tidak perlu **sebelum** diproses, supaya ringan | `... \| fields src_ip user` | ⏳ 2 |
-| `rename` | Ganti nama field | Memberi label kolom dalam bahasa manusia | `... \| rename src_ip AS "IP Sumber"` | ⏳ 6 |
+| `fields` | Pertahankan (`+`, default) / buang (`-`) field | Membuang kolom yang tidak perlu **sebelum** diproses, supaya ringan | `... \| fields src_ip user` | ✅ 2 |
+| `rename` | Ganti nama field (pisah koma untuk banyak field) | Memberi label kolom dalam bahasa manusia | `... \| rename src_ip AS "IP Sumber", count AS Jumlah` | ✅ 2 |
 | `sort` | Urutkan (`-` = menurun) | Mengurutkan ranking kelas | `... \| sort - count` | ⏳ 6 |
 | `fillnull` | Isi nilai kosong | Menulis "0" di kolom absen yang kosong | `... \| fillnull value=0` | ⏳ 6 |
 

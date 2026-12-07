@@ -9,7 +9,7 @@ Catatan belajar **Certification Study Path: Splunk Core Certified Power User** d
 | # | Modul | Syarat | Status |
 |---|---|---|---|
 | 1 | [Intro to Splunk](01-Intro-to-Splunk/) | Required (1 dari 2) | ✅ 11/11 lesson · ⏳ assessment |
-| 2 | [Using Fields](02-Using-Fields/) | Required (1 dari 3) | 🟡 2/6 lesson · Kursus: Using Fields (eLearning) |
+| 2 | [Using Fields](02-Using-Fields/) | Required (1 dari 3) | 🟡 3/6 lesson · Kursus: Using Fields (eLearning) |
 | 3 | [Working with Time](03-Working-with-Time/) | Required (1 dari 4) | ⏳ |
 | 4 | [Statistical Processing](04-Statistical-Processing/) | Required (1 dari 4) | ⏳ |
 | 5 | [Comparing Values](05-Comparing-Values/) | Required (1 dari 4) | ⏳ |

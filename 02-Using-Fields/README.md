@@ -7,7 +7,7 @@
 |---|---|---|---|
 | 1 | [Using Fields](#lesson-1) | 0:44 | Pengantar: field di SPL & UI, index time vs search time, persistent vs temporary, knowledge object |
 | 2 | [Using the Fields Sidebar](#lesson-2) | 1:41 | Selected vs Interesting (≥20%), `a` vs `#`, field window, selected field bertahan, All Fields |
-| 3 | Fields in Search Queries | – | ⏳ |
+| 3 | [Fields in Search Queries](#lesson-3) | 4:02 | Nama field case sensitive, operator = != < >, wildcard & CIDR, != vs NOT, IN, fields +/-, rename |
 | 4 | Fields in Search Results | – | ⏳ |
 | 5 | Enriching Data with Knowledge Objects | – | ⏳ |
 | 6 | Additional Resources | – | ⏳ |
@@ -98,5 +98,75 @@ Buka lewat link **All Fields** (atas sidebar) atau **more fields** (bawah sideba
 1. Apa syarat sebuah field masuk daftar Interesting Fields?
 2. Apa arti simbol `a` dan `#` di samping nama field?
 3. Apa yang terjadi pada sebuah field setelah ditambahkan ke Selected Fields?
+
+[⬆ Kembali ke daftar lesson](#daftar-lesson)
+
+---
+
+<a id="lesson-3"></a>
+
+## Lesson 3 — Fields in Search Queries
+> **Sumber:** Splunk Education → Using Fields (eLearning) → Lesson 3
+> **Tipe:** Video 4:02 bersubtitle (sumber catatan: transkrip caption + visual video)
+
+Memakai field di dalam search membuat hasil lebih tepat dan search lebih efisien. Contoh awal: dari tiga sourcetype, batasi ke `sourcetype=linux_secure` saja.
+
+### Aturan dasar ⭐⭐
+| Aturan | Keterangan |
+|---|---|
+| **Nama field case sensitive** | `user` ≠ `User` |
+| **Nilai field tidak case sensitive** | `action=FAILURE` = `action=failure` |
+| `=` dan `!=` | Untuk nilai **angka maupun string** |
+| `>`, `>=`, `<`, `<=` | Hanya untuk nilai **angka** |
+| Wildcard | Boleh di field search: `host!="mail*"` |
+| Boolean | Bisa dipakai dengan pasangan field=value, termasuk tanda kurung: `NOT (host="mail*" OR host=www1)` |
+| **IP & CIDR** | Wildcard untuk field IP **sadar subnet/CIDR**, mis. `src_ip=10.1.0.0/16` |
+
+Field juga bisa ditambahkan ke search dengan **mengklik nilai di field window** (lesson 2).
+
+### `!=` vs `NOT` ⭐⭐ (sering keluar di kuis)
+![!= vs NOT](img/03-01_not-equal-vs-NOT.jpg)
+
+| Search | Hasil di video | Yang dikembalikan |
+|---|---|---|
+| `(index=web OR index=security) status!=200` | **2.310 event** | Hanya event yang **punya** field `status` dan nilainya bukan 200 |
+| `(index=web OR index=security) NOT status=200` | **21.955 event** | Semua event yang **tidak** punya `status=200`, **termasuk event yang tidak punya field `status` sama sekali** |
+
+### Operator `IN`
+Alternatif dari merangkai banyak `OR`: nama field, lalu `IN`, lalu daftar nilai dalam kurung.
+```
+index=web status IN ("500", "503", "505")
+```
+
+### Command `fields`
+- Menyertakan (`+`) atau membuang (`-`) field dari search.
+- **Default-nya inklusi**: tanpa operator, field yang disebut akan **disertakan**.
+- Taruh **sedini mungkin**, sebelum command seperti `stats` (best practice filter early).
+
+### Command `rename`
+- Mengganti nama field supaya lebih mudah dipahami pembaca.
+- Sintaks: `rename <field> as "<nama baru>"`; pakai kutip kalau nama baru berupa frasa.
+- Beberapa field sekaligus dipisah **koma**.
+
+![IN, fields, stats, rename](img/03-02_in-fields-stats-rename.jpg)
+
+```
+index=web status IN ("500", "503", "505")
+| fields status
+| stats count by status
+| rename status as "HTTP Status", count as "Number of Events"
+```
+
+### Catatan Senior Engineer (di luar materi video)
+- **`!=` vs `NOT` adalah sumber false negative klasik di deteksi.** Contoh: rule "login dari user selain service account" ditulis `user!=svc_*` akan **melewatkan** event yang field `user`-nya gagal diekstrak. Untuk security, sering lebih aman `NOT user=svc_*`, lalu cek terpisah event yang tidak punya `user` (`NOT user=*`), karena event tanpa field yang diharapkan sering justru anomali.
+- **Kebalikannya untuk laporan:** kalau menghitung "berapa request yang error", `status!=200` yang benar; `NOT status=200` ikut menghitung event dari index lain yang memang tidak punya `status` (selisih 2.310 vs 21.955 di video).
+- **CIDR di field IP sangat berguna untuk SOC:** `src_ip=10.0.0.0/8` untuk internal, `NOT src_ip IN (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16)` untuk eksternal. Bandingkan dengan lesson 8 Modul 1: IP privat tidak punya lokasi di `iplocation`.
+- **`fields` sebelum `stats` di contoh ini manfaatnya kecil**, karena Splunk sudah otomatis hanya mengambil field yang dibutuhkan `stats` (optimasi bawaan). `fields` paling terasa di pipeline panjang, sebelum command non-transforming, atau di Verbose mode. Tetap biasakan, karena membuat niat search jelas.
+- **`rename` sebaiknya di akhir pipeline.** Setelah di-rename, command berikutnya harus memakai nama baru (dengan kutip kalau ada spasi), yang mudah bikin salah ketik.
+
+### Cek Pemahaman
+1. Apa beda hasil `status!=200` dan `NOT status=200`?
+2. Operator mana yang hanya bisa dipakai untuk field angka?
+3. Tanpa `+` atau `-`, apakah `fields src_ip user` menyertakan atau membuang field?
 
 [⬆ Kembali ke daftar lesson](#daftar-lesson)
