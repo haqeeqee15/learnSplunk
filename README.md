@@ -37,8 +37,12 @@ Catatan belajar **Certification Study Path: Splunk Core Certified Power User** d
 | 11 | [Additional Resources](01-Intro-to-Splunk/README.md#lesson-11) | ✅ |
 | – | Activity 2 (assessment) | ⏳ |
 
+## Cheat Sheet
+- [Cheat Sheet SPL: command + analogi + pola SOC](CHEATSHEET-SPL.md)
+
 ## Struktur Repo
 ```
+CHEATSHEET-SPL.md   ← ringkasan command SPL lintas modul
 <NN>-<Nama-Modul>/
 ├── README.md   ← daftar lesson + semua catatan lesson modul ini dalam satu file
 └── img/        ← screenshot, prefix nomor lesson (01-02_nama.jpg)

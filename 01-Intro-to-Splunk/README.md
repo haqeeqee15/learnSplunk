@@ -13,7 +13,7 @@
 | 6 | [What are Commands?](#lesson-6) | 3:55 | 5 komponen SPL, pipe, stats by, search di pipeline, nilai di command case-sensitive, 6 best practice |
 | 7 | [What are Knowledge Objects?](#lesson-7) | 2:50 | 5 kategori KO (interpretation, classification, enrichment, normalization, data models), peran Knowledge Manager |
 | 8 | [Creating Reports](#lesson-8) | 6:30 | iplocation & geostats, 4 quick reports, Save As Report, naming convention, Display For & Run As, scheduling |
-| 9 | [Creating Dashboards](#lesson-9) | 7:26 | top (default 20) & timechart, Save As Dashboard, Classic vs Studio, Add Panel, edit mode, drilldown |
+| 9 | [Creating Dashboards](#lesson-9) | 7:26 | top (quick report: limit=20; default command: 10) & timechart, Save As Dashboard, Classic vs Studio, Add Panel, edit mode, drilldown |
 | 10 | [Dashboard Studio](#lesson-10) | 2:51 | Clone in Dashboard Studio, Absolute vs Grid, edit mode (JSON, data sources), drag-resize panel |
 | 11 | [Additional Resources](#lesson-11) | Bacaan | Training & Certification, How-To YouTube, Docs, Lantern |
 | – | Activity 2 (assessment) | – | ⏳ |
@@ -607,7 +607,8 @@ index=security sourcetype=linux_secure host!=mail* "Failed password" src_ip=*
 | top limit=10 user
 ```
 - Quick report **Top values** pada field `user` menambahkan command **`top`**.
-- ⭐ `top` **default menampilkan 20 nilai** teratas; diubah ke `limit=10` supaya pie chart mudah dibaca.
+- Quick report menghasilkan `top limit=20 user` (20 nilai); di video diubah ke `limit=10` supaya pie chart mudah dibaca.
+- ⚠️ **Koreksi:** narasi video menyebut `top` "default 20". Menurut [Splunk Search Reference](https://docs.splunk.com/Documentation/Splunk/latest/SearchReference/Top), **default `limit` command `top` adalah 10**; angka 20 datang dari quick report yang menulis `limit=20` secara eksplisit. Kalau soal kuis menanyakan versi video, ingat sumber angkanya.
 
 ### Save As → Dashboard
 ![Save Panel to New Dashboard](img/09-02_save-panel-new-dashboard.jpg)
@@ -676,7 +677,7 @@ Semua dashboard ada di tab **Dashboards**.
 - **Permission Private dulu, share belakangan** itu kebiasaan yang benar. Dashboard setengah jadi yang terlanjur dilihat manajemen sering dikira angka final.
 
 ### Cek Pemahaman
-1. `top` secara default menampilkan berapa nilai, dan bagaimana mengubahnya?
+1. Berapa default `limit` command `top` menurut dokumentasi, berapa yang ditulis quick report "Top values", dan bagaimana mengubahnya?
 2. Quick report "Top values by time" menambahkan command apa?
 3. Sebutkan 4 cara menambah panel lewat Edit → Add Panel.
 
